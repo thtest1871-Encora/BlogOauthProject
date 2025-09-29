@@ -14,8 +14,10 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception{
 		httpSecurity.authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.GET, "/blogs").permitAll()
-                .anyRequest().authenticated()                           
+//                .requestMatchers(HttpMethod.GET, "/blogs").permitAll()
+				.requestMatchers(HttpMethod.POST, "/blogs").authenticated()
+//                .requestMatchers("/swagger-ui/index.html").permitAll()
+                .anyRequest().permitAll()                           
             )
             .oauth2Login(oauth -> oauth
                 .defaultSuccessUrl("/blogs", true)
